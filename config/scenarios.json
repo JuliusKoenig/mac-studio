@@ -1,0 +1,190 @@
+{
+  "note": "Vordefinierte Nutzungsszenarien. Jedes Szenario setzt ausgewaehlte Eingabeparameter; anschliessend bleiben alle Werte individuell anpassbar.",
+  "scenarios": [
+    {
+      "id": "s1_ki_server",
+      "name": "Szenario 1: KI-Server",
+      "description": "Fokus auf zentrale KI-Inferenz und Serverdienste. Keine CAD- oder Photogrammetrie-Arbeitslast am selben Geraet.",
+      "workloads": {
+        "macos": {"active": true, "ram_gb": 10},
+        "vectorworks": {"active": false},
+        "qgis": {"active": false},
+        "office": {"active": false},
+        "dev": {"active": false},
+        "postgres": {"active": true, "ram_gb": 4},
+        "docker": {"active": true, "ram_gb": 6},
+        "rag": {"active": false},
+        "ocr": {"active": false},
+        "imagegen": {"active": false},
+        "other": {"active": false}
+      },
+      "ai": {
+        "parameters_billions": 27,
+        "quantization_bits": 4,
+        "concurrent_agents": 3,
+        "context_tokens": 32768,
+        "vision_enabled": true,
+        "is_moe": false
+      },
+      "webodm": {"enabled": false}
+    },
+    {
+      "id": "s2_engineering",
+      "name": "Szenario 2: Engineering-Arbeitsplatz",
+      "description": "CAD- und Geodatenarbeit im Vordergrund, moderate KI-Nutzung ohne Photogrammetrie.",
+      "workloads": {
+        "macos": {"active": true},
+        "vectorworks": {"active": true, "ram_gb": 12},
+        "qgis": {"active": true, "ram_gb": 8},
+        "office": {"active": true, "ram_gb": 6},
+        "dev": {"active": false},
+        "postgres": {"active": false},
+        "docker": {"active": true, "ram_gb": 6},
+        "rag": {"active": false},
+        "ocr": {"active": false},
+        "imagegen": {"active": false},
+        "other": {"active": false}
+      },
+      "ai": {
+        "parameters_billions": 27,
+        "quantization_bits": 4,
+        "concurrent_agents": 2,
+        "context_tokens": 32768,
+        "vision_enabled": false
+      },
+      "webodm": {"enabled": false}
+    },
+    {
+      "id": "s3_mixed",
+      "name": "Szenario 3: Typischer Mischbetrieb",
+      "description": "Gleichzeitiger Einsatz von CAD, Geodaten, KI und mittlerer Photogrammetrie.",
+      "workloads": {
+        "macos": {"active": true},
+        "vectorworks": {"active": true, "ram_gb": 12},
+        "qgis": {"active": true, "ram_gb": 8},
+        "office": {"active": true, "ram_gb": 6},
+        "dev": {"active": false},
+        "postgres": {"active": true, "ram_gb": 4},
+        "docker": {"active": true, "ram_gb": 6},
+        "rag": {"active": false},
+        "ocr": {"active": false},
+        "imagegen": {"active": false},
+        "other": {"active": false}
+      },
+      "ai": {
+        "parameters_billions": 27,
+        "quantization_bits": 4,
+        "concurrent_agents": 3,
+        "context_tokens": 32768,
+        "vision_enabled": true
+      },
+      "webodm": {"enabled": true, "photos_per_project": 500}
+    },
+    {
+      "id": "s4_photogrammetry",
+      "name": "Szenario 4: Intensive Photogrammetrie",
+      "description": "Grosses Photogrammetrie-Projekt parallel zu CAD und Geodaten sowie KI.",
+      "workloads": {
+        "macos": {"active": true},
+        "vectorworks": {"active": true, "ram_gb": 24},
+        "qgis": {"active": true, "ram_gb": 16},
+        "office": {"active": false},
+        "dev": {"active": false},
+        "postgres": {"active": true, "ram_gb": 4},
+        "docker": {"active": true, "ram_gb": 6},
+        "rag": {"active": false},
+        "ocr": {"active": false},
+        "imagegen": {"active": false},
+        "other": {"active": false}
+      },
+      "ai": {
+        "parameters_billions": 27,
+        "quantization_bits": 4,
+        "concurrent_agents": 3,
+        "context_tokens": 32768,
+        "vision_enabled": true
+      },
+      "webodm": {"enabled": true, "photos_per_project": 1500}
+    },
+    {
+      "id": "s5_large_ai",
+      "name": "Szenario 5: Gro\u00dfer KI-Workload",
+      "description": "Grosses Modell und viele parallele Agenten, ohne Photogrammetrie und CAD.",
+      "workloads": {
+        "macos": {"active": true},
+        "vectorworks": {"active": false},
+        "qgis": {"active": false},
+        "office": {"active": false},
+        "dev": {"active": false},
+        "postgres": {"active": false},
+        "docker": {"active": true, "ram_gb": 6},
+        "rag": {"active": false},
+        "ocr": {"active": false},
+        "imagegen": {"active": false},
+        "other": {"active": false}
+      },
+      "ai": {
+        "parameters_billions": 120,
+        "quantization_bits": 4,
+        "concurrent_agents": 5,
+        "context_tokens": 65536,
+        "vision_enabled": true,
+        "is_moe": false
+      },
+      "webodm": {"enabled": false}
+    },
+    {
+      "id": "s6_max_mixed",
+      "name": "Szenario 6: Maximaler Mischbetrieb",
+      "description": "Alles gleichzeitig: grosses Modell, viele Agenten, grosse Photogrammetrie und schwere CAD-Last.",
+      "workloads": {
+        "macos": {"active": true},
+        "vectorworks": {"active": true, "ram_gb": 32},
+        "qgis": {"active": true, "ram_gb": 32},
+        "office": {"active": true, "ram_gb": 6},
+        "dev": {"active": false},
+        "postgres": {"active": true, "ram_gb": 4},
+        "docker": {"active": true, "ram_gb": 6},
+        "rag": {"active": false},
+        "ocr": {"active": false},
+        "imagegen": {"active": false},
+        "other": {"active": false}
+      },
+      "ai": {
+        "parameters_billions": 70,
+        "quantization_bits": 4,
+        "concurrent_agents": 5,
+        "context_tokens": 65536,
+        "vision_enabled": true,
+        "is_moe": false
+      },
+      "webodm": {"enabled": true, "photos_per_project": 2500}
+    },
+    {
+      "id": "s7_timed",
+      "name": "Szenario 7: Zeitlich koordinierter Betrieb",
+      "description": "KI, Vectorworks und QGIS tags\u00fcber, gro\u00dfe Photogrammetrieprojekte nachts. Getrennte RAM- und Energierechnung.",
+      "workloads": {
+        "macos": {"active": true},
+        "vectorworks": {"active": true, "ram_gb": 12},
+        "qgis": {"active": true, "ram_gb": 8},
+        "office": {"active": true, "ram_gb": 6},
+        "dev": {"active": false},
+        "postgres": {"active": true, "ram_gb": 4},
+        "docker": {"active": true, "ram_gb": 6},
+        "rag": {"active": false},
+        "ocr": {"active": false},
+        "imagegen": {"active": false},
+        "other": {"active": false}
+      },
+      "ai": {
+        "parameters_billions": 27,
+        "quantization_bits": 4,
+        "concurrent_agents": 3,
+        "context_tokens": 32768,
+        "vision_enabled": true
+      },
+      "webodm": {"enabled": true, "photos_per_project": 2500}
+    }
+  ]
+}

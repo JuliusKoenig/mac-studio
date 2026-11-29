@@ -1,0 +1,136 @@
+{
+  "globals": {
+    "hardware_budget_netto": 6500.0,
+    "vat_percent": 19.0,
+    "employees": 5,
+    "useful_life_years": 3,
+    "workdays_per_year": 220,
+    "electricity_price_netto_per_kwh": 0.25,
+    "ram_reserve_percent": 15.0,
+    "ssd_reserve_percent": 20.0,
+    "always_on": true
+  },
+  "display": {
+    "show_brutto": false
+  },
+  "workloads": [
+    {"key": "macos", "label": "macOS und Hintergrundprozesse", "ram_gb": 10, "min": 4, "max": 32, "active": true},
+    {"key": "vectorworks", "label": "Vectorworks", "ram_gb": 12, "min": 0, "max": 96, "active": true},
+    {"key": "qgis", "label": "QGIS / GDAL", "ram_gb": 8, "min": 0, "max": 96, "active": true},
+    {"key": "office", "label": "Office, Browser, E-Mail", "ram_gb": 6, "min": 0, "max": 32, "active": true},
+    {"key": "dev", "label": "Entwicklungsumgebung", "ram_gb": 6, "min": 0, "max": 32, "active": false},
+    {"key": "postgres", "label": "PostgreSQL / PostGIS", "ram_gb": 4, "min": 0, "max": 64, "active": true},
+    {"key": "docker", "label": "Docker und Serverdienste", "ram_gb": 6, "min": 0, "max": 64, "active": true},
+    {"key": "rag", "label": "Dokumentenindizierung / RAG", "ram_gb": 2, "min": 0, "max": 32, "active": false},
+    {"key": "ocr", "label": "OCR und Dokumentenanalyse", "ram_gb": 4, "min": 0, "max": 32, "active": false},
+    {"key": "imagegen", "label": "Bildgenerierung", "ram_gb": 16, "min": 0, "max": 64, "active": false},
+    {"key": "other", "label": "Weitere Anwendungen", "ram_gb": 0, "min": 0, "max": 128, "active": false}
+  ],
+  "ai": {
+    "enabled": true,
+    "model_name": "Qwen2.5-27B (Beispiel)",
+    "parameters_billions": 27,
+    "quantization_bits": 4,
+    "quantization_overhead_percent": 12.0,
+    "runtime_gb": 3.0,
+    "is_moe": false,
+    "active_parameters_percent": 100.0,
+    "concurrent_agents": 3,
+    "context_tokens": 32768,
+    "kv_cache_kib_per_token": 128,
+    "tool_ram_per_agent_gb": 2.0,
+    "vision_enabled": true,
+    "vision_model_gb": 8.0,
+    "additional_models_gb": 0.0
+  },
+  "webodm": {
+    "enabled": true,
+    "photos_per_project": 500,
+    "average_image_mb": 25,
+    "complexity_percent": 100.0,
+    "concurrent_projects": 1,
+    "stored_projects": 3,
+    "intermediate_factor": 5.0,
+    "interpolation_points": [
+      [0, 0],
+      [40, 4],
+      [250, 16],
+      [500, 32],
+      [1500, 64],
+      [2500, 128],
+      [3500, 192],
+      [5000, 256]
+    ]
+  },
+  "storage": {
+    "macos_programs_gb": 150,
+    "ai_models_gb": 200,
+    "vectorworks_qgis_gb": 50,
+    "databases_gb": 50,
+    "docker_gb": 50,
+    "temp_gb": 0,
+    "free_reserve_percent": 20.0,
+    "assignments": {
+      "macos_programs_gb": "internal",
+      "ai_models_gb": "internal",
+      "vectorworks_qgis_gb": "internal",
+      "databases_gb": "internal",
+      "docker_gb": "internal",
+      "temp_gb": "external",
+      "drone_projects_gb": "external"
+    },
+    "external_ssd_gb": 2000,
+    "external_ssd_cost_netto": 350.0,
+    "nas_gb": 8000,
+    "nas_cost_netto": 0.0,
+    "nas_power_w": 25.0,
+    "external_ssd_power_w": 8.0
+  },
+  "performance": {
+    "bandwidth_efficiency_percent": 65.0
+  },
+  "energy": {
+    "daily_load_hours": 8,
+    "differentiated": false,
+    "states": [
+      {"key": "idle", "label": "Idle", "hours": 6, "percent_load": 5},
+      {"key": "office", "label": "Bueroarbeit", "hours": 4, "percent_load": 20},
+      {"key": "inference", "label": "KI-Inferenz", "hours": 3, "percent_load": 100},
+      {"key": "photogrammetry", "label": "Photogrammetrie", "hours": 2, "percent_load": 80},
+      {"key": "cad", "label": "CAD / Rendering", "hours": 2, "percent_load": 70},
+      {"key": "mixed", "label": "Mischbetrieb", "hours": 2, "percent_load": 60}
+    ]
+  },
+  "resale": {
+    "future_purchase_netto": 7500.0,
+    "migration_cost": 0.0,
+    "selling_cost": 0.0,
+    "sell_brutto": false,
+    "separate_components": false,
+    "residual_table": [
+      [0, 100, 100, 100],
+      [1, 65, 80, 90],
+      [2, 45, 65, 80],
+      [3, 30, 50, 70],
+      [4, 20, 40, 60],
+      [5, 15, 30, 50]
+    ]
+  },
+  "tco": {
+    "setup_cost": 1000.0,
+    "annual_maintenance_cost": 500.0,
+    "annual_software_cost": 0.0,
+    "external_hardware_residual_value": 0.0,
+    "external_hardware_cost_override": null
+  },
+  "economics": {
+    "saved_minutes_per_day": 15,
+    "hourly_cost": 60.0,
+    "realization_percent": 60.0
+  },
+  "strategies": {
+    "horizon_years": 5,
+    "future_purchase_netto": 7500.0,
+    "migration_cost": 0.0
+  }
+}
